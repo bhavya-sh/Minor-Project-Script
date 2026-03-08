@@ -7,13 +7,13 @@ create_dir()
     read -p "Enter the full path of the directory to create:" dirpath
 
     if [ -d "$dirpath"]; then
-        echo " Directory $dirpath already exists." | tee -a LOGFILE
+        echo " Directory $dirpath already exists." | tee -a $LOGFILE
     else
         mkdir -p $dirpath
         if [ $? -eq 0 ]; then
-            echo "Directory $dirpath created successfully." | tee -a LOGFILE
+            echo "Directory $dirpath created successfully." | tee -a $LOGFILE
         else
-            echo "Failed to create directory $dirpath." | tee -a LOGFILE
+            echo "Failed to create directory $dirpath." | tee -a $LOGFILE
         fi
     fi
 }
@@ -22,14 +22,14 @@ set_permissions()
 {
     read -p "Enter the full path of the directory or file :" dirpath
      if [ ! -e "$dirpath" ]; then
-        echo "File or directory $dirpath does not exist." | tee -a LOGFILE
+        echo "File or directory $dirpath does not exist." | tee -a $LOGFILE
     else
         read -p "Enter the permissions (e.g., 755): " permissions
         chmod $permissions $dirpath
         if [ $? -eq 0 ]; then
-            echo "Permissions $permissions set successfully for $dirpath." | tee -a LOGFILE
+            echo "Permissions $permissions set successfully for $dirpath." | tee -a $LOGFILE
         else
-            echo "Failed to set permissions $permissions." | tee -a LOGFILE
+            echo "Failed to set permissions $permissions." | tee -a $LOGFILE
         fi
     fi
 }
