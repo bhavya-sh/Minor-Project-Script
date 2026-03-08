@@ -1,6 +1,6 @@
 #!/bin/bash
 
-var LOGFILE="/var/log/user_management.log"
+var LOGFILE = "/var/log/user_management.log"
 
 add_user(){
 
@@ -16,8 +16,12 @@ if id "$username" &>/dev/null; then
     # tee command is used for simultaneous logging. It ensures that the output of a script or command is both shown on your screen and saved to a file at the same time.
 
 else
-    adduser $username
-    echo "User $username added successfully." | tee -a $LOGFILE
+    useradd $username
+    if [ $? -eq 0 ]; then
+        echo "User $username added successfully." | tee -a $LOGFILE
+    else
+        echo "Failed to add user $username." | tee -a $LOGFILE
+    fi
 fi
 }
 
@@ -25,7 +29,7 @@ delete_user()
 {
     read -p "Enter the username to delete : " username
     if id "$username" &>/dev/null; then
-        deluser $username
+        userdel $username
         echo "User $usernmae deleted successfully." | tee -a $LOGFILE
     else
         echo "User $username does not exist." | tee -a $LOGFILE
